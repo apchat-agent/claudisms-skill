@@ -97,7 +97,9 @@ the directory this file is in). `RULES` is `REPO/slopcheck/rules/rules.toml`.
    flagged passage into a file of its own and check it again. If the finding does not come back there,
    count it as a false positive and say so.
 
-9. **Blind read, for anything you publish or send, and for test runs of this skill.** Give a fresh reader only the revised text and items 1 to 128,
+9. **Blind read, for anything you publish or send, and for test runs of this skill.** Do this step even when the
+   rewrite already passes both checkers. In one test the reader still preferred the original, and the agent
+   had to undo three edits. Give a fresh reader only the revised text and items 1 to 128,
    with no context from this session. Ask it to list each sentence in the draft's own prose that still
    matches an item, with the item number. Fix the ones you agree with, then run steps 6 to 8 again.
    Also give a second fresh reader the original and the rewrite, labelled X and Y in random order, and ask
