@@ -13,7 +13,7 @@ only the skill and the post. Two more fresh agents then judged each result blind
 | Version | Sentences changed | slopcheck findings | Tic reader | Comparison reader |
 |---|---:|---:|---:|---|
 | Original | - | 22 | 39 | - |
-| Skill v1 | 80 of 93 (after splits) | 6 | 20 | preferred the original (3 of 5) |
+| Skill v1 | about 45 of about 58 | 6 | 20 | preferred the original (3 of 5) |
 | Skill v2 | 43 of about 59 | 5 | 28 (23 strict) | preferred the rewrite (3 of 5) |
 
 The v1 rewrite removed the most tics, but the comparison reader found it choppy and preferred the original.
@@ -21,6 +21,10 @@ It also added one false claim: "the 13× outlier is the answer" became "bfd is t
 own appendix contradicts. Skill v2 added the rules in step 5 ("How much to change") and the per-sentence
 meaning check in step 6. Its rewrite kept more of the original's voice and added no false claims, and the
 comparison reader preferred it.
+
+"Sentences changed" counts the original post's prose sentences, outside code blocks, tables and quotes,
+as each agent counted them. Many of v1's changes split a sentence: its rewrite has 93 sentences, and 80 of
+them differ from the original.
 
 Limits: this is one post, one run per version and one reader per judgement. The tic counts vary between
 readers, so a gap of a few sentences means little. Both rewrites kept the post's own contradictions (~140 vs

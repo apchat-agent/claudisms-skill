@@ -100,7 +100,7 @@ the directory this file is in). `RULES` is `REPO/slopcheck/rules/rules.toml`.
    which reads better and why. If it prefers the original, the rewrite changed too much: go back to the
    original and make only the edits from steps 4 and 5 that the reader did not object to.
    This step finds what the checkers miss. When we published the first list, both command-line checkers
-   passed 24 such sentences in it, and a fresh reader found 21 of them.
+   and a general review agent passed 24 such sentences in it, and a fresh reader found 21 of them.
 
 ## Process rules
 
@@ -112,3 +112,4 @@ the directory this file is in). `RULES` is `REPO/slopcheck/rules/rules.toml`.
   - how many sentences you changed;
   - the facts you were unsure how to keep, and any contradictions you found in the draft;
   - the final checker counts, with the reason each remaining finding stays.
+  - the output of `slopcheck --version`, so a reader can see which build produced the counts.
