@@ -28,3 +28,8 @@ This repository includes material from the following projects.
      (no licence stated; items paraphrased, none reproduced).
    The first list also cites external catalogs and papers; see its Sources
    section.
+
+4. tools/declaude_lint.py is an unmodified copy from Oskar Austegard's
+   claude-skills (https://github.com/oaustegard/claude-skills, commit
+   73808c5). MIT License, Copyright (c) 2025 Oskar Austegard. The full
+   licence text is in tools/LICENSE-declaude_lint.
