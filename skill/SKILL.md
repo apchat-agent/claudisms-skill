@@ -29,7 +29,8 @@ the directory this file is in). `RULES` is `REPO/slopcheck/rules/rules.toml`.
      something, so exit 1 here is the expected result. If `abstraction-agency-pos` is missing, the rule file
      did not load. Fix that before you go on.
    - `python3 REPO/tools/declaude_lint.py --skip-quoted FILE` is a second, independent checker (MIT, by
-     Oskar Austegard). Use it if Python 3 is available.
+     Oskar Austegard). Use it if Python 3 is available. Its output refers to `references/register.md` in its
+     own upstream skill. Here, use items 1 to 128 instead.
 
 2. **Read both item files in full**, items 1 to 128, before you read the draft. Read them as rules that the
    draft must follow.
@@ -61,7 +62,8 @@ the directory this file is in). `RULES` is `REPO/slopcheck/rules/rules.toml`.
    Fix each one as its item says.
 
    How much to change:
-   - Change only the sentences that match an item. Leave every other sentence word for word.
+   - Change only the sentences that match an item or break a process rule below. Leave every other
+     sentence word for word.
    - Make the smallest edit that removes the tic. Do not rewrite a paragraph to fix one phrase.
    - Do not split sentences just to make them short. Readers take a run of short flat statements for
      machine writing too (compare item 26). Split a sentence only when it is over the item 83 limit.
