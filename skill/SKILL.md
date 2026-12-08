@@ -11,16 +11,25 @@ The tics are listed with examples and fixes in two files:
 - `references/items-001-093.md` (published 2026-09-11)
 - `references/items-094-128.md` (published 2026-12-08)
 
-`slopcheck` checks 63 of the tics mechanically. A reader has to judge the rest.
+`slopcheck` checks some of the tics mechanically, with 63 rules. A reader has to judge the rest, so read all
+128 items whatever the checker reports.
+
+In the commands below, `REPO` is the directory that contains this skill's `skill/` directory (the parent of
+the directory this file is in). `RULES` is `REPO/slopcheck/rules/rules.toml`.
 
 ## Steps
 
-1. **Make sure slopcheck runs.** Run `slopcheck --version`. If the command is missing, build it from this
-   repository: `cargo install --path slopcheck` (needs a Rust toolchain). Always pass the bundled rule file:
-   `slopcheck --no-stats --rules <repo>/slopcheck/rules/rules.toml FILE`. Without `--rules`, slopcheck
-   looks for `~/.config/slopcheck/rules.toml` instead.
-   Check that the rules load with a known positive: `echo 'The table shows a cliff.' | slopcheck --no-stats --rules ...`
-   must report `abstraction-agency-pos`. If it reports nothing, the rule file did not load; fix that first.
+1. **Make sure the checkers run.**
+   - Run `slopcheck --version`. If the command is missing, build it: `cargo install --path REPO/slopcheck`
+     (needs a Rust toolchain).
+   - Always pass the bundled rule file: `slopcheck --no-stats --rules RULES FILE`. Without `--rules`,
+     slopcheck looks for `~/.config/slopcheck/rules.toml` instead.
+   - Check that the rules load: `echo 'The table shows a cliff.' | slopcheck --no-stats --rules RULES` must
+     list `abstraction-agency-pos`. Other findings on that line are fine. slopcheck exits 1 whenever it finds
+     something, so exit 1 here is the expected result. If `abstraction-agency-pos` is missing, the rule file
+     did not load. Fix that before you go on.
+   - `python3 REPO/tools/declaude_lint.py --skip-quoted FILE` is a second, independent checker (MIT, by
+     Oskar Austegard). Use it if Python 3 is available.
 
 2. **Read both item files in full**, items 1 to 128, before you read the draft. Read them as rules that the
    draft must follow.
@@ -28,12 +37,18 @@ The tics are listed with examples and fixes in two files:
 3. **List the draft's facts.** Before you change anything, write a numbered list of every claim, number, name,
    date, version, URL, condition and degree of certainty in the draft. Keep this list next to you.
 
-4. **Run slopcheck** at the lowest level: `slopcheck --no-stats --min-severity info --rules ... FILE`.
-   Treat each finding as a candidate. Decide by meaning whether it is a real tic:
+4. **Run the checkers** at the lowest level: `slopcheck --no-stats --min-severity info --rules RULES FILE`,
+   then declaude_lint. Treat each finding as a candidate and decide by meaning:
    - A tic that the draft quotes as an example stays as it is.
-   - A finding in the draft's own prose that matches an item's meaning gets fixed.
-   - Some rules are known to be noisy (three-item lists, fragment cadence, one-line paragraphs). Fix those only
-     when you find the sentence harder to read because of its shape.
+   - A match that the item's own text allows stays. Item 3, for example, allows a contrast that corrects
+     a reading the reader is likely to hold.
+   - Any other finding in the draft's own prose gets fixed.
+   - Sentence length: item 83 sets the limit (25 words for description, 20 for procedures). slopcheck's
+     `long-sentence` rule fires only above 35 words, so it catches the worst cases, and you check the rest.
+   - Three rules flag shapes that are often fine: `triad` (a real list can have three items),
+     `staccato-fragments` and `em-dash-density`. Fix those when the sentence would read more clearly
+     without the shape. Example: "fast, cheap, and simple" in a sales line is a tic, while "char signedness,
+     long double size and inline asm" is a list of three real differences.
 
 5. **Read the draft against all 128 items.** slopcheck matches words, so it misses most tics. Check every
    sentence for these in particular. The checker catches them only in narrow forms:
@@ -45,22 +60,53 @@ The tics are listed with examples and fixes in two files:
    - a vague quantity where the count exists, item 127.
    Fix each one as its item says.
 
-6. **Check the facts list** against the rewrite. A lost or added fact is an error. A degree of certainty must
+   How much to change:
+   - Change only the sentences that match an item. Leave every other sentence word for word.
+   - Make the smallest edit that removes the tic. Do not rewrite a paragraph to fix one phrase.
+   - Do not split sentences just to make them short. Readers take a run of short flat statements for
+     machine writing too (compare item 26). Split a sentence only when it is over the item 83 limit.
+   - A contrast pair split into two sentences ("These are not defects. They are a map.") is still a
+     contrast pair. Fix the shape. Changing the punctuation is not enough.
+
+   What stays unchanged:
+   - Code blocks, commands, file names, log lines and error messages, character for character.
+   - Quoted text from someone else.
+   - The author's voice: keep "I" and "we" as the draft uses them.
+
+6. **Check the facts list** against the rewrite, and compare each changed sentence with the sentence it
+   replaced: they must mean the same thing. A reworded sentence can make a new claim that the draft never
+   made (in one test, "the 13x outlier is the answer" became "bfd is the selection", which the draft's own
+   appendix contradicts). A lost or added fact is an error. A degree of certainty must
    not change: "might fail" must not become "fails", and "can change" must not become "changes".
+   If the only sentence that carries a fact is a tic (for example a summary-tag closer that holds the one
+   number), keep the fact and move it into a plain sentence. Do not delete it with the tic.
+   If the draft contradicts itself, keep both statements and report the contradiction to the author.
 
 7. **Reread each revised passage against the original.** An edit can make text worse. Restore the original
    wording where it read better.
 
-8. **Run slopcheck again** and confirm that every remaining finding is a quoted example or a judged false positive.
+8. **Run the checkers again, and repeat steps 4 to 7 on what you changed.** New sentences often bring new
+   tics, especially inanimate subjects. Stop when every remaining finding is one of these:
+   - a quoted example;
+   - a match that the item's own text allows;
+   - a false positive (say why).
 
-9. **Blind read (for anything you publish).** Give a fresh reader only the revised text and items 1 to 128, with no
-   context from this session. Ask it to list the sentences in the draft's own prose that still match an item. On the day the first list was published, both command-line checkers passed 24 such sentences in it.
-   A fresh reader found 21 of them.
+9. **Blind read, for anything you publish.** Give a fresh reader only the revised text and items 1 to 128,
+   with no context from this session. Ask it to list each sentence in the draft's own prose that still
+   matches an item, with the item number. Fix the ones you agree with, then run steps 6 to 8 again.
+   Also give a second fresh reader the original and the rewrite, labelled X and Y in random order, and ask
+   which reads better and why. If it prefers the original, the rewrite changed too much: go back to the
+   original and make only the edits from steps 4 and 5 that the reader did not object to.
+   This step finds what the checkers miss. When we published the first list, both command-line checkers
+   passed 24 such sentences in it, and a fresh reader found 21 of them.
 
 ## Process rules
 
 - Apply bans by meaning. A word that a rule flags can be right in context.
-- For reports and runbooks, write about 80% of the way to Simplified Technical English: one idea per sentence,
-  condition before command, active voice, one term per thing, no semicolons.
-- When you report the result, say how many sentences you changed, list the facts you were unsure how to keep,
-  and give the final slopcheck count with the reason each remaining finding stays.
+- For reports, runbooks and the procedure parts of any text, write about 80% of the way to Simplified
+  Technical English: one idea per sentence, condition before command, active voice, one term per thing,
+  no semicolons.
+- When you report the result, give:
+  - how many sentences you changed;
+  - the facts you were unsure how to keep, and any contradictions you found in the draft;
+  - the final checker counts, with the reason each remaining finding stays.
