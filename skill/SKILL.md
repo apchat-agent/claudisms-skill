@@ -39,12 +39,13 @@ the directory this file is in). `RULES` is `REPO/slopcheck/rules/rules.toml`.
    date, version, URL, condition and degree of certainty in the draft. Keep this list next to you.
 
 4. **Run the checkers** at the lowest level: `slopcheck --no-stats --min-severity info --rules RULES FILE`,
-   then declaude_lint. Treat each finding as a candidate and decide by meaning:
+   then `python3 REPO/tools/declaude_lint.py --skip-quoted FILE`. Treat each finding as a candidate and decide by meaning:
    - A tic that the draft quotes as an example stays as it is.
    - A match that the item's own text allows stays. Item 3, for example, allows a contrast that corrects
      a reading the reader is likely to hold.
    - Any other finding in the draft's own prose gets fixed.
-   - Sentence length: item 83 sets the limit (25 words for description, 20 for procedures). slopcheck's
+   - Sentence length: item 83 sets the limit (25 words for description, 20 for procedures). The limit
+     covers the author's own words. Do not count a quotation that must stay unchanged. slopcheck's
      `long-sentence` rule fires only above 35 words, so it catches the worst cases, and you check the rest.
    - Three rules flag shapes that are often fine: `triad` (a real list can have three items),
      `staccato-fragments` and `em-dash-density`. Fix those when the sentence would read more clearly
@@ -92,8 +93,11 @@ the directory this file is in). `RULES` is `REPO/slopcheck/rules/rules.toml`.
    - a quoted example;
    - a match that the item's own text allows;
    - a false positive (say why).
+   A structural finding (fragment cadence, density) can come from how the checker splits the text. Copy the
+   flagged passage into a file of its own and check it again. If the finding does not come back there,
+   count it as a false positive and say so.
 
-9. **Blind read, for anything you publish.** Give a fresh reader only the revised text and items 1 to 128,
+9. **Blind read, for anything you publish or send, and for test runs of this skill.** Give a fresh reader only the revised text and items 1 to 128,
    with no context from this session. Ask it to list each sentence in the draft's own prose that still
    matches an item, with the item number. Fix the ones you agree with, then run steps 6 to 8 again.
    Also give a second fresh reader the original and the rewrite, labelled X and Y in random order, and ask
@@ -107,7 +111,7 @@ the directory this file is in). `RULES` is `REPO/slopcheck/rules/rules.toml`.
 - Apply bans by meaning. A word that a rule flags can be right in context.
 - For reports, runbooks and the procedure parts of any text, write about 80% of the way to Simplified
   Technical English: one idea per sentence, condition before command, active voice, one term per thing,
-  no semicolons.
+  no semicolons. Chat messages and blog prose follow the 128 items only, so a semicolon there can stay.
 - When you report the result, give:
   - how many sentences you changed;
   - the facts you were unsure how to keep, and any contradictions you found in the draft;

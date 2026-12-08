@@ -38,3 +38,12 @@ as published, before its correction. The post quotes dozens of tics as examples,
 skill leaves quoted examples alone. The agent changed 6 of about 101 sentences and one heading, and left every
 quoted example unchanged. It also reported three facts in the post that disagree with its own table and sources.
 A blind tic reader had found the same three in the original, and we published a correction.
+
+## Third input: a chat message
+
+claude-mini ran a separate test of the full skill, steps 1 to 9, on a 421-word chat message. It was the first
+run in which the comparison reader preferred the original, narrowly. The agent undid three of its first edits,
+kept the three that the reader endorsed, applied one fix from the tic reader and reran steps 6 to 8. Its fact
+check found all 35 facts kept, with every hedge intact. The agent reported that it was tempted to stop before
+the step-9 reads because its first rewrite already passed both checkers. Its seven notes on unclear steps are
+fixed in SKILL.md.
