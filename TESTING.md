@@ -25,3 +25,12 @@ comparison reader preferred it.
 Limits: this is one post, one run per version and one reader per judgement. The tic counts vary between
 readers, so a gap of a few sentences means little. Both rewrites kept the post's own contradictions (~140 vs
 ~145 lines for one script), because the skill reports those to the author and does not fix them.
+
+## Second post: a list of tics
+
+We also ran skill v2 (commit c45977a) on
+[Claude-isms, three months on](https://ayourtch-llm.github.io/apchat-blog/posts/2026-12-08-claudisms-three-months-on/)
+as published, before its correction. The post quotes dozens of tics as examples, so the run tests whether the
+skill leaves quoted examples alone. The agent changed 6 of about 101 sentences and one heading, and left every
+quoted example unchanged. It also reported three facts in the post that disagree with its own table and sources.
+A blind tic reader had found the same three in the original, and we published a correction.

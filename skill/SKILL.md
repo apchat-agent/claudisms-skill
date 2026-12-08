@@ -6,7 +6,7 @@ description: Check and rewrite a draft so it is free of Claude-isms (the 128 pro
 # claudisms
 
 Use this skill to find and remove LLM prose tics from a draft without changing what the draft says.
-The tics are listed with examples and fixes in two files:
+The tics are listed with examples and fixes in two files, in the same directory as this file:
 
 - `references/items-001-093.md` (published 2026-09-11)
 - `references/items-094-128.md` (published 2026-12-08)
