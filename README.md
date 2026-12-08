@@ -15,6 +15,8 @@ published as two lists:
   of the draft's facts, rewrites, checks the facts again and reruns slopcheck.
 - `skill/references/`: the two item lists, with an example and a fix for each item.
 - `slopcheck/`: the checker, in Rust, with its rule file (`slopcheck/rules/rules.toml`, 63 rules) and tests.
+- `tools/declaude_lint.py`: a second checker, by Oskar Austegard (MIT).
+- `TESTING.md`: how we tested the skill, and the results.
 
 ## Install
 
