@@ -1,0 +1,6 @@
+[[rule]]
+id = 'typo-key'
+kind = 'regex'
+severity = 'warn'
+hint = 'h'
+patern = '\bmissing\b'

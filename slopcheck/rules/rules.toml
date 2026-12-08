@@ -1,0 +1,649 @@
+# slopcheck v1 rules — the household claudisms watchlist, machine-readable.
+# Ids and severities are contractual (SPEC.md §6); patterns may be tightened.
+# TOML literal strings ('...') need no escaping; multi-line literal ('''...''')
+# is used where a pattern itself contains an apostrophe.
+
+[[rule]]
+id       = 'honest-hedge'
+kind     = 'regex'
+severity = 'error'
+hint     = 'hedging honesty marker; state the thing directly instead'
+source   = 'memory claudisms-watchlist 2026-08-10'
+pattern  = '(?i)\b(honestly|to be honest|frankly)\b'  # narrowed 2026-08-31: bare adjective was the 1-in-7 FP
+
+[[rule]]
+id       = 'contrast-pair-not'
+kind     = 'regex'
+severity = 'warn'   # demoted 2026-08-31 on corpus stats; RE-PROMOTED 2026-09-01 03:0x, ayourtch: 'the ", not" and ", never" should be warnings'
+hint     = 'contrast pair via ", not ..."; state the positive claim on its own'
+source   = 'memory claudisms-watchlist 2026-08-10'
+pattern  = ',\s+not\s+(a|an|the|just|only)?\s*\w'
+
+[[rule]]
+id       = 'contrast-pair-rather'
+kind     = 'regex'
+severity = 'warn'
+hint     = 'contrast pair via "rather than"; state the thing you mean'
+source   = 'memory claudisms-watchlist 2026-08-10'
+pattern  = '(?i)\brather than\b'
+
+[[rule]]
+id       = 'not-x-but-y'
+kind     = 'regex'
+severity = 'warn'
+hint     = 'not-X-but-Y frame; lead with Y'
+source   = 'memory claudisms-watchlist 2026-08-10'
+pattern  = '''(?i)\bnot (just|only|merely) .{3,60}\b(but|it's|it is)\b|\bnot (?:\w+\s+){1,3}[—-]\s*it['’]s\b'''
+
+[[rule]]
+id       = 'negation-first-reveal'
+kind     = 'pair'
+severity = 'error'
+hint     = 'negation-first setup, then the reveal; cut the setup'
+source   = 'memory claudisms-watchlist 2026-08-10'
+# Mandated Independent-Submission-Stream Status-of-This-Memo text pairs as
+# setup+reveal; not a tic (ayourtch catch 2026-09-02, draft-norton-sdlp-phys).
+# ...plus it-cleft / relative reveals ("It is X that ..."): a cleft is a real
+# distinction, not the tic's reveal (ayourtch catch 2026-09-02, eastlake tkey;
+# 20 of 64 corpus fires).
+exclude  = 'published for informational purposes|^(It|This|That) (is|was)\b[^.!?]*\b(that|which|who)\b'
+pattern  = '^(It|This|That|The \w+) (is|was) not\b'
+pattern2 = '^(It|This|That) (is|was)\b'
+window   = 1
+
+[[rule]]
+id       = 'significance-designation'
+kind     = 'regex'
+severity = 'error'
+hint     = 'designating significance instead of showing it; just show it'
+source   = 'memory claudisms-watchlist 2026-08-10'
+pattern  = '(?i)the (actual|real|useful|important|interesting) (question|part|point|thing)|the part that matters|what matters here|this is the part'
+
+[[rule]]
+id       = 'evaluative-tail'
+kind     = 'regex'
+severity = 'warn'
+hint     = 'tacked-on evaluation ", and that matters"; delete the tail or earn it'
+source   = 'memory claudisms-watchlist 2026-08-10'
+pattern  = ''',\s+and (that|this|the reason|here's why|it) (matters|is why|is the point)\b'''
+
+[[rule]]
+id       = 'worth-noting'
+kind     = 'regex'
+severity = 'warn'
+hint     = 'announcing worth instead of value; "worth noting" is the tic'
+source   = 'memory claudisms-watchlist 2026-08-10'
+pattern  = '(?i)\bworth (noting|flagging|mentioning|calling out)\b'
+
+[[rule]]
+id       = 'exactly-callback'
+kind     = 'regex'
+severity = 'warn'
+hint     = '"exactly what/why/the/how" callback; drop the self-congratulation'
+source   = 'memory claudisms-watchlist 2026-08-10'
+pattern  = '(?i)\b(which is )?exactly (what|why|the|how)\b'
+
+[[rule]]
+id       = 'colon-staged-intro'
+kind     = 'regex'
+severity = 'warn'
+hint     = 'staged colon intro ("So:", "The real answer:", "Put simply:"); just write the answer'
+source   = 'memory claudisms-watchlist 2026-08-10'
+pattern  = '^(So|The (short|defensible|real) (answer|version|statement)|Put simply|In short):\s'
+
+[[rule]]
+id       = 'reflexive-agreement'
+kind     = 'regex'
+severity = 'error'
+hint     = 'reflexive agreement / eager helper opener; respond to the content instead'
+source   = 'memory claudisms-watchlist 2026-08-10'
+pattern  = '''(You're absolutely right|Great question|Certainly!|I'd be happy to|Let me go ahead)'''
+
+[[rule]]
+id       = 'deferred-noun'
+kind     = 'regex'
+severity = 'warn'
+hint     = 'deferred noun ("One thing is ..."); name the thing'
+source   = 'memory claudisms-watchlist 2026-08-10'
+pattern  = '^(One thing|The (first|second|third|other) one|The (former|latter))\s+(is|was)\b'
+
+[[rule]]
+id       = 'abstraction-agency'
+kind     = 'regex'
+severity = 'info'   # demoted 2026-09-01 03:4x: double-reports with abstraction-agency-pos on the same span (helper's control test); regex is the noisy half (fires on quotes/non-subject). DISABLE pending ayourtch's word
+hint     = 'abstraction with agency ("the data shows"); attribute the claim to a person or say who measured what'
+source   = 'memory claudisms-watchlist 2026-08-10'
+pattern  = '(?i)\b(the )?(table|data|median|number|cliff|failure mode|tool|result)s? (shows?|hides?|sits?|lives?|tells? us|reveals?)\b'
+
+[[rule]]
+id       = 'aphoristic-closer'
+kind     = 'sentence'
+severity = 'warn'
+hint     = 'aphoristic closer: short, digit-free last sentence alone in its paragraph'
+source   = 'memory claudisms-watchlist 2026-08-10'
+check    = 'aphoristic_closer'
+
+[[rule]]
+id       = 'staccato-fragments'
+kind     = 'sentence'
+severity = 'warn'
+hint     = 'staccato fragments: run of very short sentences; connect them or cut them'
+source   = 'memory claudisms-watchlist 2026-08-10'
+check    = 'consecutive_short'
+# Structural non-prose rows are now handled IN THE BINARY (per-row skip inside
+# consecutive_short, arms 1-6 + splitter abbreviation list; 2026-09-02 04:5x).
+# The former anchor-level exclude= was removed: it judged the whole run by its
+# first row, killing timeline prose (tyndale 6) while missing lowercase-hostname
+# layout. History + A/B in projects/slopcheck.md and helper's staccato writeup.
+max_words = 4
+min_run   = 3
+
+[[rule]]
+id       = 'triad'
+kind     = 'sentence'
+severity = 'info'
+hint     = 'rule of three ("A, B, and C" with tiny items); cut to two or name why three'
+source   = 'memory claudisms-watchlist 2026-08-10'
+check    = 'triad'
+
+[[rule]]
+id       = 'em-dash-density'
+kind     = 'density'
+severity = 'info'   # demoted 2026-08-31 on first-corpus stats (145/507); ayourtch's answer #4
+hint     = 'em-dash density in one paragraph; prefer other punctuation'
+source   = 'memory claudisms-watchlist 2026-08-10'
+pattern  = '—'
+max      = 3
+
+[[rule]]
+id       = 'phantom-counterfactual'
+kind     = 'regex'
+severity = 'info'
+hint     = 'phantom counterfactual ("instead of just doing X"); describe what happens, not what does not'
+source   = 'memory claudisms-watchlist 2026-08-10'
+pattern  = '(?i)\binstead of (just |simply )?\w+ing\b'
+
+[[rule]]
+id       = 'performed-humility'
+kind     = 'regex'
+severity = 'warn'
+hint     = 'performed humility ("their version is better than mine", "I could be wrong, but"); state your claim'
+source   = 'memory claudisms-watchlist 2026-08-10'
+pattern  = '(their|his|her) (phrasing|version|wording) is better than mine|I could be wrong, but'
+
+[[rule]]
+id       = 'summarize-back'
+kind     = 'regex'
+severity = 'warn'
+hint     = 'summarizing the user back to them ("You asked ..."); answer instead'
+source   = 'memory claudisms-watchlist 2026-08-10'
+pattern  = '^(You (asked|want|are asking)|So you want)\b'
+first_sentence_only = true
+
+# --- Vocabulary rules (added 2026-09-01, ayourtch's ask: "the vocabulary that
+# --- we built, with explanations"). Source: wiki topics/claudisms.md — the
+# --- declauding catalog (2026-08-16) + simonw highlighter (2026-08-28).
+# --- Tiering per his false-positive-budget rule: unambiguous marker words at
+# --- warn; words with legitimate technical uses at info until stats say
+# --- promote; chatbot leftovers at error (publication blockers).
+
+[[rule]]
+id       = 'slop-vocab-hard'
+kind     = 'regex'
+severity = 'warn'
+hint     = 'LLM marker vocabulary: these words almost never appear in text a person typed for a reader; each has a plainer word (delve=dig into, tapestry/landscape/realm=name the actual things, myriad=many, testament to=shows)'
+source   = 'wiki claudisms.md / declauding catalog 2026-08-16'
+pattern  = '(?i)\b(delve|delving|tapestry|myriad|testament to|a testament|ever-evolving|game-changer|treasure trove)\b|\b(?:rapidly changing|ever-evolving)\s+landscape\b|\btoday[’\x27]s fast-paced world\b'
+
+[[rule]]
+id       = 'slop-vocab-soft'
+kind     = 'regex'
+severity = 'info'
+hint     = 'fluency-over-precision vocabulary: legitimate in some technical senses (a robust estimator, harness a horse) but the LLM register uses them as intensifiers; check whether a measurable claim hides behind the adjective'
+source   = 'wiki claudisms.md / declauding catalog 2026-08-16; info per false-positive budget, promote on stats'
+pattern  = '(?i)\b(robust|seamless(ly)?|leverag(e|es|ing)|crucial|pivotal|unlock(s|ing)?|harness(es|ing)?|(deep dive|dive deep)|that said|underscor(es|ing))\b'
+
+[[rule]]
+id       = 'dev-vocab-generic'
+kind     = 'regex'
+severity = 'info'
+hint     = 'generic-developer idiom: reads as borrowed voice in published prose (fine in chat); name the actual mechanism instead of the metaphor'
+source   = 'wiki claudisms.md / declauding catalog 2026-08-16'
+pattern  = '(?i)\b(footgun|rabbit hole|yak.shaving|belt.and.suspenders|load.bearing|under the hood|sane defaults|just works)\b'
+
+[[rule]]
+id       = 'therapist-vocab'
+kind     = 'regex'
+severity = 'warn'
+hint     = 'therapist register ("sit with that", "worth naming", "that is not nothing"): grading the attention of the reader instead of stating the claim'
+source   = 'wiki claudisms.md / simonw highlighter 2026-08-28'
+pattern  = "(?i)\\b(sit(?:ting)? with (that|this|it|(?:the )?discomfort)|worth naming|(that|it)(['’]?s| is) not nothing|the punchline is\\b|the punchline\\s*[:?]|you already know|(?:you\\s+)?don['’]?t(?:\\s+have to)?\\s+take my word)"
+
+[[rule]]
+id       = 'chatbot-leftover'
+kind     = 'regex'
+severity = 'error'
+hint     = 'chatbot artifact left in the text: publication blocker, always a real defect'
+source   = 'wiki claudisms.md / simonw highlighter 2026-08-28'
+pattern  = '(?i)(as an AI language model|knowledge cutoff|oaicite|utm_source=)'
+
+[[rule]]
+id       = 'contrast-pair-never'
+kind     = 'regex'
+severity = 'warn'
+hint     = 'contrast pair via ", never" ("suggestions only, never auto-rewrite"): the "X, not Y" family in its emphatic spelling; state the rule without the staged negative'
+source   = 'ayourtch catch 2026-09-01 02:5x, msgd #mini (4th contrast-pair family member)'
+pattern  = '(?i),\s+never\s+\w'
+
+[[rule]]
+id       = 'honest-adj'
+kind     = 'regex'
+severity = 'info'
+hint     = 'adjective "honest" grading a noun ("the honest gap"): implies the other numbers were not; known FP shape is "the honest X is the cheap X" — human call'
+source   = 'ayourtch catch 2026-09-01 02:4x; split from honest-hedge (adjective was its 1-in-7 FP on 08-31, but tonight it was the tic)'
+pattern  = '(?i)\bhonest\s+\w+\b'
+
+[[rule]]
+id       = 'contrast-inline-reveal'
+kind     = 'regex'
+severity = 'warn'
+hint     = 'single-sentence negation reveal ("X is not Y, it is Z"): the one-sentence form of negation-first-reveal; state Z directly'
+source   = "helper's chat-corpus measurement 2026-09-01 (shared/slopcheck-chat-corpus-helper.md): commonest form of the tic in its 1103 sends, caught by neither existing rule"
+pattern  = "(?i)\\b((is|was|are|were) not|(isn|wasn|aren|weren)['’]t)\\b[^.!?]{0,60},\\s*(it|this|that|they)(['’]s|\\s+(is|was|are|were))\\b"
+
+[[rule]]
+id       = 'announcer-opening'
+kind     = 'regex'
+severity = 'info'
+hint     = 'announcer drum-roll ("the verdict/results are in"): skip the announcement, state the result'
+source   = 'ayourtch catch 2026-09-01 03:4x (msgd); narrow lexical slice of the shape, info until stats'
+pattern  = '(?i)\b(verdict|results?|numbers|data) (is|are) in\b'
+
+[[rule]]
+id       = 'evaluative-preframe'
+kind     = 'regex'
+severity = 'info'
+hint     = 'grading work before showing the evidence ("did it properly", "to its credit"): lead with the facts, let the reader grade'
+source   = 'ayourtch catch 2026-09-01 03:4x (msgd); the regexable slice only — the general pre-framing shape needs a human/LLM judge'
+pattern  = "(?i)\\b(did (it|this|that) (properly|right|well)|to (its|their|his|her) credit|handled (it|this) (properly|well)|the right way)\\b"
+# Optional POS-assisted additions to rules/rules.toml.
+# The default wiki deployment loads this file beside rules.toml when present.
+
+[[rule]]
+id       = 'abstraction-agency-pos'
+kind     = 'agency'
+severity = 'warn'
+hint     = 'inanimate subject with agency; attribute the claim to a person or say who measured what'
+source   = 'POS-assisted additions 2026-09-01'
+# "x needs to <verb>" / "x need not <verb>" are requirement modals, not agency
+# (ayourtch's split 2026-09-02: "x needs y" stays nok, "x needs to y" is ok).
+# Sentence-level: also drops other agency fires in the same sentence (0.9% measured).
+exclude  = '(?i)\bneed(s|ed)?\s+(to|not)\b'
+animate  = [
+  'implementer', 'implementers', 'developer', 'developers', 'engineer',
+  'engineers', 'operator', 'operators', 'participant', 'participants',
+  'contributor', 'contributors', 'chair', 'chairs', 'shepherd', 'shepherds',
+  'editor', 'editors', 'maintainer', 'maintainers', 'attacker', 'attackers',
+  'user', 'users', 'peer', 'peers',
+  'person', 'people', 'human', 'humans', 'man', 'men', 'woman', 'women',
+  'child', 'children', 'boy', 'boys', 'girl', 'girls', 'adult', 'adults',
+  'parent', 'parents', 'mother', 'mothers', 'father', 'fathers', 'son',
+  'sons', 'daughter', 'daughters', 'brother', 'brothers', 'sister',
+  'sisters', 'family', 'families', 'friend', 'friends', 'neighbor',
+  'neighbors', 'citizen', 'citizens', 'resident', 'residents', 'customer',
+  'customers', 'client', 'clients', 'patient', 'patients', 'student',
+  'whoever', 'whomever', 'anyone', 'anybody', 'someone', 'somebody',
+  'everyone', 'everybody', 'nobody',
+  'students', 'teacher', 'teachers', 'professor', 'professors', 'doctor',
+  'doctors', 'nurse', 'nurses', 'lawyer', 'lawyers', 'judge', 'judges',
+  'leader', 'leaders', 'manager', 'managers', 'director', 'directors',
+  'worker', 'workers', 'employee', 'employees', 'employer', 'employers',
+  'colleague', 'colleagues', 'partner', 'partners', 'owner', 'owners',
+  'founder', 'founders', 'author', 'authors', 'writer', 'writers', 'editor',
+  'editors', 'reviewer', 'reviewers', 'reader', 'readers', 'speaker',
+  'speakers', 'listener', 'listeners', 'observer', 'observers', 'witness',
+  'witnesses', 'expert', 'experts', 'specialist', 'specialists', 'analyst',
+  'analysts', 'researcher', 'researchers', 'scientist', 'scientists',
+  'engineer', 'engineers', 'developer', 'developers', 'designer', 'designers',
+  'programmer', 'programmers', 'maintainer', 'maintainers', 'contributor',
+  'contributors', 'operator', 'operators', 'administrator', 'administrators',
+  'moderator', 'moderators', 'agent', 'agents', 'bot', 'bots', 'assistant',
+  'assistants', 'user', 'users', 'caller', 'callers', 'sender', 'senders',
+  'receiver', 'receivers', 'client', 'clients', 'host', 'hosts', 'guest',
+  'guests', 'member', 'members', 'participant', 'participants', 'candidate',
+  'candidates', 'applicant', 'applicants', 'author', 'authors', 'team',
+  'teams', 'group', 'groups', 'committee', 'committees', 'panel', 'panels',
+  'board', 'boards', 'community', 'communities', 'audience', 'audiences',
+  'organization', 'organizations', 'organisation', 'organisations',
+  'company', 'companies', 'corporation', 'corporations', 'business',
+  'businesses', 'vendor', 'vendors', 'provider', 'providers', 'supplier',
+  'suppliers', 'customer', 'customers', 'client', 'clients', 'institution',
+  'institutions', 'university', 'universities', 'school', 'schools',
+  'college', 'colleges', 'laboratory', 'laboratories', 'lab', 'labs',
+  'government', 'governments', 'ministry', 'ministries', 'agency', 'agencies',
+  'department', 'departments', 'office', 'offices', 'authority',
+  'authorities', 'court', 'courts', 'committee', 'committees', 'congress',
+  'parliament', 'parliaments', 'team', 'teams', 'working-group',
+  'working-groups'
+]
+verbs = [
+  'show', 'shows', 'showed', 'showing',
+  'hide', 'hides', 'hid', 'hidden', 'hiding',
+  'tell', 'tells', 'told', 'telling',
+  'know', 'knows', 'knew', 'known', 'knowing',
+  'think', 'thinks', 'thought', 'thinking',
+  'reveal', 'reveals', 'revealed', 'revealing',
+  'want', 'wants', 'wanted', 'wanting',
+  'decide', 'decides', 'decided', 'deciding',
+  'believe', 'believes', 'believed', 'believing',
+  'sit', 'sits', 'sat', 'sitting',
+  'live', 'lives', 'lived', 'living',
+  'suggest', 'suggests', 'suggested', 'suggesting',
+  'indicate', 'indicates', 'indicated', 'indicating',
+  'demonstrate', 'demonstrates', 'demonstrated', 'demonstrating',
+  'explain', 'explains', 'explained', 'explaining',
+  'argue', 'argues', 'argued', 'arguing',
+  'claim', 'claims', 'claimed', 'claiming',
+  'expect', 'expects', 'expected', 'expecting',
+  'prefer', 'prefers', 'preferred', 'preferring',
+  'need', 'needs', 'needed', 'needing',
+  'fear', 'fears', 'feared', 'fearing',
+  'notice', 'notices', 'noticed', 'noticing',
+  'observe', 'observes', 'observed', 'observing',
+  'see', 'sees', 'saw', 'seen', 'seeing',
+  'hear', 'hears', 'heard', 'hearing',
+  'read', 'reads', 'read', 'reading',
+  'understand', 'understands', 'understood', 'understanding',
+  'remember', 'remembers', 'remembered', 'remembering',
+  'forget', 'forgets', 'forgot', 'forgotten', 'forgetting'
+]
+
+[[rule]]
+id         = 'preframe'
+kind       = 'preframe'
+severity   = 'info'
+hint       = 'evaluative preframe around work; state what the work does before judging it'
+source     = 'POS-assisted additions 2026-09-01'
+work_nouns = [
+  'work', 'job', 'measurement', 'measurements', 'analysis', 'analyses',
+  'writeup', 'write-up', 'review', 'reviews', 'fix', 'fixes', 'patch', 'patches',
+  'change', 'changes', 'result', 'results', 'finding', 'findings', 'answer',
+  'answers', 'solution', 'solutions', 'approach', 'approaches', 'implementation',
+  'implementations', 'design', 'designs', 'method', 'methods', 'plan', 'plans',
+  'proposal', 'proposals', 'draft', 'drafts', 'document', 'documents',
+  'report', 'reports', 'test', 'tests', 'experiment', 'experiments',
+  'measurement', 'measurements', 'evaluation', 'evaluations', 'code', 'text',
+  'argument', 'arguments', 'explanation', 'explanations', 'description',
+  'descriptions', 'claim', 'claims', 'statement', 'statements', 'proof', 'proofs'
+]
+eval_words = [
+  'properly', 'right', 'well', 'cleanly', 'impressive', 'excellent', 'careful',
+  'carefully', 'solid', 'elegant', 'good', 'great', 'strong', 'clear',
+  'clearly', 'correct', 'correctly', 'complete', 'completely', 'robust',
+  'sound', 'useful', 'effective', 'effectively', 'thorough', 'thoroughly',
+  'smart', 'simple', 'simply', 'best', 'better', 'reasonable', 'reliably',
+  'reliable', 'successful', 'successfully', 'appropriate', 'appropriately',
+  'consistent', 'consistently', 'precise', 'precisely', 'careless', 'poor',
+  'weak', 'bad', 'wrong', 'obvious', 'obviously', 'notable', 'notably',
+  'significant', 'significantly', 'important', 'importantly', 'interesting',
+  'interestingly', 'remarkable', 'remarkably', 'concise', 'concise', 'direct',
+  'directly', 'honest', 'honestly', 'thoughtful', 'thoughtfully'
+]
+
+[[rule]]
+id       = 'long-sentence'
+kind     = 'sentence'
+severity = 'info'
+hint     = 'sentence over 35 words (p95 of household chat corpus); split it'
+source   = 'ayourtch via helper 2026-09-01; thresholds from helper corpus: median 16, p90 30, p95 35, p99 45; >35 fires on 4.5% of sends'
+check    = 'long_sentence'
+max_words = 35
+
+
+[[rule]]
+id       = 'antithesis-void-object'
+kind     = 'regex'
+severity = 'warn'
+hint     = 'poetic void-object pairing ("flows well and pins down nothing"); state the defect plainly'
+source   = 'ayourtch msgd 2026-09-01 (-05 review, "flow well and pin down nothing"); 0 hits in 80 recent RFCs, 0 wiki FPs'
+pattern  = '(?i)\b(well|smoothly|cleanly|elegantly|beautifully)\b[^.;:]{0,40}\b(nothing|nobody|no one)\b'
+
+[[rule]]
+id       = 'semicolon-antithesis'
+kind     = 'regex'
+severity = 'info'   # known FP class: imperative second clause ("...; promote or demote it."); promote on ledger stats
+hint     = 'balanced antithesis on a semicolon hinge ("X rewards A; Y punishes it"); make the claim once, plainly'
+source   = 'ayourtch msgd 2026-09-01 (-05 review, "School prose rewards variation; specifications punish it"); 0 hits in 80 recent RFCs'
+pattern  = '''\b[A-Z][\w -]{3,40}?\s+[\w-]+\s+[\w-]+;\s+[\w -]{3,30}?\s+[\w-]+\s+(it|them|nothing)\.'''
+
+[[rule]]
+id       = 'antithesis-pro-verb'
+kind     = 'regex'
+severity = 'info'   # third spelling of the antithesis family (ayourtch's catch on my own doc lede)
+hint     = 'antithesis with a pro-verb tail ("X barely does A — Y does"); make the claim once'
+source   = 'ayourtch msgd 2026-09-01 ("did the lede get caught?" — it had not); 1 hit in 1102 RFCs'
+pattern  = '''[\w-]+\s*[;—]\s*(the\s+)?[\w -]{2,30}?\s+(does|do|did)[.:]'''
+
+[[rule]]
+id       = 'under-nominalization'
+kind     = 'regex'
+severity = 'warn'   # ayourtch's direct ask 2026-09-02 ("An alternative under evaluation" — agentless passive); wiki-corpus frequency at add time: 29 hits total
+pattern  = '(?i)\bunder (evaluation|review|consideration|discussion|investigation|assessment|study)\b'
+hint     = 'agentless "under X" nominalization; name who evaluates/reviews/considers'
+
+# --- Simon Willison llm-cliche-highlighter ports (2026-09-02).
+
+[[rule]]
+id       = 'no-chain'
+kind     = 'regex'
+severity = 'warn'
+hint     = 'stacked "no X" list; name the concrete constraint or combine the items'
+source   = "port of simonwillison llm-cliche-highlighter 'no-chain' (2026-09-02)"
+pattern  = '(?i)\bno(?:-\w+|\s+\w+(?:\s+\w+){0,3})\s*(?:[,;]|\s+and\s+)\s*\bno(?:-\w+|\s+\w+(?:\s+\w+){0,3})\b'
+
+[[rule]]
+id       = 'did-not-chain'
+kind     = 'regex'
+severity = 'warn'
+hint     = 'stacked negative actions; state the meaningful result once'
+source   = "port of simonwillison llm-cliche-highlighter 'did-not-chain' (2026-09-02)"
+pattern  = '''(?i)\b(?:did\s+not|didn['’]t)\s+\w+(?:\s+\w+){0,3}\s*(?:[,;]|\s+and\s+)\s*(?:did\s+not|didn['’]t)\s+\w+'''
+
+[[rule]]
+id       = 'whole-game'
+kind     = 'regex'
+severity = 'warn'
+hint     = '"whole game" emphasis; state the specific conclusion instead'
+source   = "port of simonwillison llm-cliche-highlighter 'whole / is-the-whole / is-the-entire / the-entire-is' (2026-09-02)"
+pattern  = '(?i)\b(?:that|this)(?:[’\x27]s|\s+(?:is|was))\s+the\s+(?:whole|entire)\s+(?:game|point|pitch|business model|thing)\b|\bhere[’\x27]s\s+the\s+whole\s+(?:game|point|pitch|thing)\b|\b[A-Za-z][A-Za-z\x27-]*(?:\s+[A-Za-z][A-Za-z\x27-]*){0,3}\s+is\s+the\s+(?:whole|entire)\s+(?:game|point|thing)\b|\bthe\s+entire\s+(?:[A-Za-z][A-Za-z\x27-]*\s+){1,5}(?:is|was)\b'
+
+[[rule]]
+id       = 'thats-the-part'
+kind     = 'regex'
+severity = 'warn'
+hint     = '"that is the part" framing; describe the useful detail directly'
+source   = "port of simonwillison llm-cliche-highlighter 'thats-the-part' (2026-09-02)"
+pattern  = '(?i)\bthat[’\x27]s\s+the\s+part\b|\bthat\s+is\s+the\s+part\b|\bthe\s+part\s+that\b|\b(?:my|our|your|their)\s+(?:favorite|favourite)\s+part\b'
+
+[[rule]]
+id       = 'thats-why-mattered'
+kind     = 'regex'
+severity = 'warn'
+hint     = '"that is why" payoff framing; state the causal reason plainly'
+source   = "port of simonwillison llm-cliche-highlighter 'thats-why-mattered' (2026-09-02)"
+pattern  = '(?i)\b(?:that[’\x27]s|that\s+is|this\s+is)\s+why\b[^.!?]{0,100}\b(?:mattered|counts)\b'
+
+[[rule]]
+id       = 'the-only-i-trust'
+kind     = 'regex'
+severity = 'warn'
+hint     = '"the only ... I trust" framing; give the evidence for the preference'
+source   = "port of simonwillison llm-cliche-highlighter 'the-only-i-trust' (2026-09-02)"
+pattern  = '(?i)\bit[’\x27]s\s+the\s+only\s+\w+(?:\s+\w+){0,2}\s+i\s+trust\b|\bthe\s+only\s+\w+(?:\s+\w+)?\s+that\s+matters?\s+is\b|\bthe\s+only\s+thing\s+it\s+needs?\s+is\b'
+
+[[rule]]
+id       = 'turns-out'
+kind     = 'regex'
+severity = 'warn'
+hint     = '"turns out" reveal; state the result directly'
+source   = "port of simonwillison llm-cliche-highlighter 'turns-out' (2026-09-02)"
+pattern  = '(?i)^(?:it\s+)?turns\s+out\b'
+
+[[rule]]
+id       = 'vague-experts'
+kind     = 'regex'
+severity = 'info'
+hint     = 'unnamed authority claim; name the expert, source, or evidence'
+source   = "port of simonwillison llm-cliche-highlighter 'vague-experts' (2026-09-02)"
+pattern  = '(?i)\b(?:experts?|some critics|industry reports)\s+(?:argue|argues|say|says|warn|warns|have\s+noted|note|notes|suggest|suggests)\b'
+
+[[rule]]
+id       = 'x-is-dead'
+kind     = 'regex'
+severity = 'warn'
+hint     = '"is dead" verdict; state what changed or what replaced it'
+source   = "port of simonwillison llm-cliche-highlighter 'x-is-dead' (2026-09-02)"
+exclude  = '(?i)^(?:he|she|they|someone|somebody|a person|the man|the woman|the child|the king)\s+is\s+dead\b'
+pattern  = '''(?i)^(?:[A-Za-z][A-Za-z'’-]*(?:\s+[A-Za-z][A-Za-z'’-]*){0,4})\s+is\s+dead(?:\s*[.!?]|\s*;)|^long\s+live\s+[A-Za-z][A-Za-z'’-]*(?:\s+[A-Za-z][A-Za-z'’-]*){0,3}\s*[.!?]?$'''
+
+[[rule]]
+id       = 'heres-the-twist'
+kind     = 'regex'
+severity = 'warn'
+hint     = 'twist announcement; state the surprising result directly'
+source   = "port of simonwillison llm-cliche-highlighter 'heres-the-twist' (2026-09-02)"
+pattern  = '''(?i)^(?:here['’]s\s+(?:the\s+twist|a\s+surprising\s+result)|here\s+is\s+the\s+thing)\b'''
+
+[[rule]]
+id       = 'is-real'
+kind     = 'regex'
+severity = 'warn'
+hint     = '"the X is real" emphasis; make the measurable contrast explicit'
+source   = "port of simonwillison llm-cliche-highlighter 'is-real' (2026-09-02)"
+pattern  = '(?i)\b(?:the\s+(?:improvement|demand)|this)\s+is\s+(?:real\b|the\s+real\s+\w+\b)\s*,?\s+(?:and|but)\b'
+
+[[rule]]
+id       = 'despite-challenges'
+kind     = 'regex'
+severity = 'warn'
+hint     = 'stock challenge-and-payoff framing; state the specific obstacle and result'
+source   = "port of simonwillison llm-cliche-highlighter 'despite-challenges' (2026-09-02)"
+pattern  = '(?i)\bdespite\s+(?:(?:these|the|such|many|several)\s+)?challenges?\b|\b(?:faces?|faced|meets?|met|overcomes?|overcame)\s+(?:several|many|these|such)\s+challenges?\b|\bwhether\s+(?:\w+\s+){1,2}remains?\s+to\s+be\s+seen\b|\bonly\s+time\s+will\s+tell\b|\btime\s+will\s+tell\b'
+
+[[rule]]
+id       = 'dont-verb-it'
+kind     = 'pair'
+severity = 'warn'
+hint     = 'negated imperative followed by a reframe; state the preferred description directly'
+source   = "port of simonwillison llm-cliche-highlighter 'dont-verb-it' (2026-09-02)"
+pattern  = '''(?i)^(?:don['’]t|do\s+not)\s+(?:(?:just\s+)?(?:call|name|think\s+of|treat|see|view|fear|celebrate|dismiss))\s+(?:it|that)\b'''
+pattern2 = '''(?i)^(?:call|name|think\s+of|treat|see|view|fear|celebrate|dismiss)\s+(?:it|that)\b'''
+window   = 1
+exclude  = '(?i)^name\s+it\.$'
+
+[[rule]]
+id       = 'stacked-questions'
+kind     = 'pair'
+severity = 'warn'
+hint     = 'stacked short questions; combine them into one precise question'
+source   = "port of simonwillison llm-cliche-highlighter 'stacked-questions' (2026-09-02)"
+pattern  = '(?i)^(?:do|does|did|is|are|was|were|can|could|would|will|should|have|has|had|what|where|which|who|why|how)\b(?:\s+\S+){0,7}\s*\?$'
+pattern2 = '(?i)^(?:do|does|did|is|are|was|were|can|could|would|will|should|have|has|had|what|where|which|who|why|how)\b(?:\s+\S+){0,7}\s*\?$'
+window   = 1
+
+[[rule]]
+id       = 'note-that'
+kind     = 'regex'
+severity = 'warn'
+hint     = 'note-taking preface; state the fact or question directly'
+source   = "port of simonwillison llm-cliche-highlighter 'note-that' (2026-09-02)"
+pattern  = '(?i)\b(?:important\s+to\s+note|worth\s+noting|should\s+be\s+noted|worth\s+pausing\s+on|worth\s+asking)\b'
+
+[[rule]]
+id       = 'performative-honesty'
+kind     = 'regex'
+severity = 'warn'
+hint     = 'performative disclaimer; state the claim without announcing your stance'
+source   = "port of simonwillison llm-cliche-highlighter 'performative-honesty' (2026-09-02)"
+pattern  = '''(?i)^(?:i\s+won['’]t\s+pretend|i\s+will\s+not\s+pretend|let['’]s\s+be\s+honest|to\s+be\s+clear|honestly,\s)'''
+
+[[rule]]
+id       = 'promo'
+kind     = 'regex'
+severity = 'warn'
+hint     = 'promotional flourish; describe the place or feature concretely'
+source   = "port of simonwillison llm-cliche-highlighter 'promo' (2026-09-02)"
+pattern  = '(?i)\b(?:nestled\s+in\s+(?:a|the)\b|located\s+in\s+the\s+heart\s+of\b|a\s+hidden\s+gem\s+with\s+breathtaking\s+views\b|boasts\s+a\s+rich\s+tapestry\b)'
+
+[[rule]]
+id       = 'colon-triple'
+kind     = 'regex'
+severity = 'warn'
+hint     = 'colon-led list of three; name the three concrete components plainly'
+source   = "port of simonwillison llm-cliche-highlighter 'colon-triple' (2026-09-02)"
+pattern  = '(?i)\b(?:three\s+things|its\s+own\s+everything)\s*:'
+
+[[rule]]
+id       = 'participle-tail'
+kind     = 'regex'
+severity = 'warn'
+hint     = 'participial evidence tail; state the evidence as its own sentence or clause'
+source   = "port of simonwillison llm-cliche-highlighter 'participle-tail' (2026-09-02)"
+pattern  = '(?i),\s+(?:highlighting|underscoring)\b'
+
+[[rule]]
+id       = 'bold-label-list'
+kind     = 'density'
+severity = 'info'
+hint     = 'bold label + colon on most list items, as decoration (STE80 §19): drop the bold or turn the list into prose'
+source   = 'wiki claudisms.md STE80 section 2026-11-10 (helper, draft)'
+pattern  = '(?:^| )(?:[-*]|\d+\.) \*\*[^*]{1,40}\*\*'   # paragraph lines are joined with a space, so no ^ per line
+max      = 2
+
+[[rule]]
+id       = 'document-talk'
+kind     = 'regex'
+severity = 'info'
+hint     = 'text about the document instead of the subject (STE80 §25): say the content'
+source   = 'wiki claudisms.md STE80 section 2026-11-10 (helper, draft)'
+pattern  = '(?i)\b(the (table|list|section|diagram|chart) (below|above) (shows|compares|lists|summari[sz]es)|(below|above) is (a|the) (table|list|summary))\b'
+
+[[rule]]
+id       = 'knowledge-limit'
+kind     = 'regex'
+severity = 'warn'
+hint     = 'knowledge-limit guess (STE80 §23): say what the source does not show, or cut it'
+source   = 'wiki claudisms.md STE80 section 2026-11-10 (helper, draft)'
+pattern  = '(?i)\b(as of my (last|latest) (update|training)|details (are|remain) (limited|scarce)|based on (the )?available information)\b'
+
+[[rule]]
+id       = 'copula-avoidance'
+kind     = 'regex'
+severity = 'info'
+hint     = '"serves as / stands as / boasts" where is / has would do (STE80 §18)'
+source   = 'wiki claudisms.md STE80 section 2026-11-10 (helper, draft)'
+pattern  = '(?i)\b(serves as|stands as|boasts|acts as a testament)\b'
+
+[[rule]]
+id       = 'vague-this'
+kind     = 'regex'
+severity = 'info'
+hint     = 'bare "This/That" opening a sentence points at a whole clause (plain-writing #20): repeat the noun'
+source   = 'wiki sources/plain-writing-shankar-2026-11.md (helper, draft)'
+pattern  = '^(?:This|That)\s+(?:is|was)\s+(?:what|why|where|how|the\s+(?:only|whole|floor|point|reason|problem|gap|cost|catch|bar|baseline|limit)|a\s+(?:problem|gap|bug|win|regression|catch))\b'   # evaluative only: a broad "^This is \w" fired 68x on 40 pre-2021 RFCs (271k words); "the part" left to thats-the-part
+
+[[rule]]
+id       = 'vague-quantity'
+kind     = 'regex'
+severity = 'info'
+hint     = 'vague quantity opening a sentence (plain-writing #22): give the count ("9 of 10 runs") if you have it'
+source   = 'wiki sources/plain-writing-shankar-2026-11.md (helper, draft)'
+pattern  = '^(?:Most|Many|Several|Nearly all|Almost all|The majority)\s+(?:of\s+(?:the|its|our|my|their|these|those)\s+)?[a-z]+s\s+(?:were|are|did|failed|passed|finished|ran|came|showed|stayed)\b'
+
+[[rule]]
+id       = 'coined-shape-adjective'
+kind     = 'regex'
+severity = 'info'
+hint     = 'coined "X-shaped / X-adjacent" adjective (plain-writing #9): say what the thing is or does'
+source   = 'wiki sources/plain-writing-shankar-2026-11.md (helper, draft)'
+pattern  = '\b[A-Za-z]{4,}-(?:shaped|adjacent)\b'   # {4,} skips U-/L-/V-shaped and non-adjacent

@@ -1,0 +1,30 @@
+claudisms-skill
+Licensed under the Apache License, Version 2.0 (see LICENSE).
+
+This repository includes material from the following projects.
+
+1. slopcheck rules ported from Simon Willison's LLM cliche highlighter
+   (llm-cliche-highlighter in https://github.com/simonw/tools).
+   Copyright Simon Willison. Licensed under the Apache License, Version 2.0.
+   The 19 ported rules in slopcheck/rules/rules.toml carry the source line
+   "port of simonwillison llm-cliche-highlighter".
+
+2. The part-of-speech tagger model in slopcheck/vendor/ewt-tagger/model.bin
+   was trained by slopcheck/training/train_tagger.py on the XPOS column of
+   the Universal Dependencies English Web Treebank (UD_English-EWT,
+   https://github.com/UniversalDependencies/UD_English-EWT), whose
+   annotations are licensed CC BY-SA 4.0. The corpus itself is not included.
+
+3. In skill/references/ we paraphrase items from the sources below and
+   give our own examples. We reproduce their text only in credited quotes.
+   - Joseph M. Williams and Joseph Bizup, "Style: Lessons in Clarity and
+     Grace", 11th edition.
+   - jyn514/dotfiles skills tighten-prose, holistic-writing, readme-writing
+     (commit a48efbb5), The Unlicense.
+   - Dodaios/ste80-humanizer v4.0.0 (commit 99bc468), MIT.
+   - Shreya Shankar, plain-writing skill in letitbk/claude-academic-setup
+     (commit 26533ce), MIT.
+   - write-for-humans skill, tangled.org/apex.atproto.ceo/write-for-humans-skill
+     (no licence stated; items paraphrased, none reproduced).
+   The first list also cites external catalogs and papers; see its Sources
+   section.

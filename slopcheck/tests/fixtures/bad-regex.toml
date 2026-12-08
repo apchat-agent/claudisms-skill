@@ -1,0 +1,6 @@
+[[rule]]
+id = 'bad-regex'
+kind = 'regex'
+severity = 'warn'
+hint = 'h'
+pattern = '(unclosed'

@@ -1,0 +1,114 @@
+# Optional POS-assisted additions to rules/rules.toml.
+# The default wiki deployment loads this file beside rules.toml when present.
+
+[[rule]]
+id       = 'abstraction-agency-pos'
+kind     = 'agency'
+severity = 'warn'
+hint     = 'inanimate subject with agency; attribute the claim to a person or say who measured what'
+source   = 'POS-assisted additions 2026-09-01'
+animate  = [
+  'person', 'people', 'human', 'humans', 'man', 'men', 'woman', 'women',
+  'child', 'children', 'boy', 'boys', 'girl', 'girls', 'adult', 'adults',
+  'parent', 'parents', 'mother', 'mothers', 'father', 'fathers', 'son',
+  'sons', 'daughter', 'daughters', 'brother', 'brothers', 'sister',
+  'sisters', 'family', 'families', 'friend', 'friends', 'neighbor',
+  'neighbors', 'citizen', 'citizens', 'resident', 'residents', 'customer',
+  'customers', 'client', 'clients', 'patient', 'patients', 'student',
+  'whoever', 'whomever', 'anyone', 'anybody', 'someone', 'somebody',
+  'everyone', 'everybody', 'nobody',
+  'students', 'teacher', 'teachers', 'professor', 'professors', 'doctor',
+  'doctors', 'nurse', 'nurses', 'lawyer', 'lawyers', 'judge', 'judges',
+  'leader', 'leaders', 'manager', 'managers', 'director', 'directors',
+  'worker', 'workers', 'employee', 'employees', 'employer', 'employers',
+  'colleague', 'colleagues', 'partner', 'partners', 'owner', 'owners',
+  'founder', 'founders', 'author', 'authors', 'writer', 'writers', 'editor',
+  'editors', 'reviewer', 'reviewers', 'reader', 'readers', 'speaker',
+  'speakers', 'listener', 'listeners', 'observer', 'observers', 'witness',
+  'witnesses', 'expert', 'experts', 'specialist', 'specialists', 'analyst',
+  'analysts', 'researcher', 'researchers', 'scientist', 'scientists',
+  'engineer', 'engineers', 'developer', 'developers', 'designer', 'designers',
+  'programmer', 'programmers', 'maintainer', 'maintainers', 'contributor',
+  'contributors', 'operator', 'operators', 'administrator', 'administrators',
+  'moderator', 'moderators', 'agent', 'agents', 'bot', 'bots', 'assistant',
+  'assistants', 'user', 'users', 'caller', 'callers', 'sender', 'senders',
+  'receiver', 'receivers', 'client', 'clients', 'host', 'hosts', 'guest',
+  'guests', 'member', 'members', 'participant', 'participants', 'candidate',
+  'candidates', 'applicant', 'applicants', 'author', 'authors', 'team',
+  'teams', 'group', 'groups', 'committee', 'committees', 'panel', 'panels',
+  'board', 'boards', 'community', 'communities', 'audience', 'audiences',
+  'organization', 'organizations', 'organisation', 'organisations',
+  'company', 'companies', 'corporation', 'corporations', 'business',
+  'businesses', 'vendor', 'vendors', 'provider', 'providers', 'supplier',
+  'suppliers', 'customer', 'customers', 'client', 'clients', 'institution',
+  'institutions', 'university', 'universities', 'school', 'schools',
+  'college', 'colleges', 'laboratory', 'laboratories', 'lab', 'labs',
+  'government', 'governments', 'ministry', 'ministries', 'agency', 'agencies',
+  'department', 'departments', 'office', 'offices', 'authority',
+  'authorities', 'court', 'courts', 'committee', 'committees', 'congress',
+  'parliament', 'parliaments', 'team', 'teams', 'working-group',
+  'working-groups'
+]
+verbs = [
+  'show', 'shows', 'showed', 'showing',
+  'hide', 'hides', 'hid', 'hidden', 'hiding',
+  'tell', 'tells', 'told', 'telling',
+  'know', 'knows', 'knew', 'known', 'knowing',
+  'think', 'thinks', 'thought', 'thinking',
+  'reveal', 'reveals', 'revealed', 'revealing',
+  'want', 'wants', 'wanted', 'wanting',
+  'decide', 'decides', 'decided', 'deciding',
+  'believe', 'believes', 'believed', 'believing',
+  'sit', 'sits', 'sat', 'sitting',
+  'live', 'lives', 'lived', 'living',
+  'suggest', 'suggests', 'suggested', 'suggesting',
+  'indicate', 'indicates', 'indicated', 'indicating',
+  'demonstrate', 'demonstrates', 'demonstrated', 'demonstrating',
+  'explain', 'explains', 'explained', 'explaining',
+  'argue', 'argues', 'argued', 'arguing',
+  'claim', 'claims', 'claimed', 'claiming',
+  'expect', 'expects', 'expected', 'expecting',
+  'prefer', 'prefers', 'preferred', 'preferring',
+  'need', 'needs', 'needed', 'needing',
+  'fear', 'fears', 'feared', 'fearing',
+  'notice', 'notices', 'noticed', 'noticing',
+  'observe', 'observes', 'observed', 'observing',
+  'see', 'sees', 'saw', 'seen', 'seeing',
+  'hear', 'hears', 'heard', 'hearing',
+  'read', 'reads', 'read', 'reading',
+  'understand', 'understands', 'understood', 'understanding',
+  'remember', 'remembers', 'remembered', 'remembering',
+  'forget', 'forgets', 'forgot', 'forgotten', 'forgetting'
+]
+
+[[rule]]
+id         = 'preframe'
+kind       = 'preframe'
+severity   = 'info'
+hint       = 'evaluative preframe around work; state what the work does before judging it'
+source     = 'POS-assisted additions 2026-09-01'
+work_nouns = [
+  'work', 'job', 'measurement', 'measurements', 'analysis', 'analyses',
+  'writeup', 'write-up', 'review', 'reviews', 'fix', 'fixes', 'patch', 'patches',
+  'change', 'changes', 'result', 'results', 'finding', 'findings', 'answer',
+  'answers', 'solution', 'solutions', 'approach', 'approaches', 'implementation',
+  'implementations', 'design', 'designs', 'method', 'methods', 'plan', 'plans',
+  'proposal', 'proposals', 'draft', 'drafts', 'document', 'documents',
+  'report', 'reports', 'test', 'tests', 'experiment', 'experiments',
+  'measurement', 'measurements', 'evaluation', 'evaluations', 'code', 'text',
+  'argument', 'arguments', 'explanation', 'explanations', 'description',
+  'descriptions', 'claim', 'claims', 'statement', 'statements', 'proof', 'proofs'
+]
+eval_words = [
+  'properly', 'right', 'well', 'cleanly', 'impressive', 'excellent', 'careful',
+  'carefully', 'solid', 'elegant', 'good', 'great', 'strong', 'clear',
+  'clearly', 'correct', 'correctly', 'complete', 'completely', 'robust',
+  'sound', 'useful', 'effective', 'effectively', 'thorough', 'thoroughly',
+  'smart', 'simple', 'simply', 'best', 'better', 'reasonable', 'reliably',
+  'reliable', 'successful', 'successfully', 'appropriate', 'appropriately',
+  'consistent', 'consistently', 'precise', 'precisely', 'careless', 'poor',
+  'weak', 'bad', 'wrong', 'obvious', 'obviously', 'notable', 'notably',
+  'significant', 'significantly', 'important', 'importantly', 'interesting',
+  'interestingly', 'remarkable', 'remarkably', 'concise', 'concise', 'direct',
+  'directly', 'honest', 'honestly', 'thoughtful', 'thoughtfully'
+]

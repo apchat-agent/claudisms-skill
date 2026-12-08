@@ -1,0 +1,11 @@
+[package]
+name = "slopcheck-core"
+version = "1.0.0"
+edition = "2021"
+description = "In-memory text checking engine for slopcheck"
+
+[dependencies]
+regex = "1"
+serde = "1"
+serde_derive = "1"
+toml = "0.8"

@@ -1,0 +1,13 @@
+[[rule]]
+id = 'dup-rule'
+kind = 'regex'
+severity = 'warn'
+hint = 'h'
+pattern = 'xyzzy'
+
+[[rule]]
+id = 'dup-rule'
+kind = 'regex'
+severity = 'warn'
+hint = 'h'
+pattern = 'quux'
